@@ -259,9 +259,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .header__call { font-size: 0.85rem; color: var(--ink-2); direction: ltr; transition: color 0.25s ease; }
 .header__call:hover { color: var(--ink); }
 .card { display: flex; flex-direction: column; }
-.card__media { overflow: hidden; background: var(--sand); aspect-ratio: 3 / 4; }
-.card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
-.card:hover .card__media img, .card:focus-within .card__media img { transform: scale(1.045); }
+.card__media { overflow: hidden; background: var(--sand); aspect-ratio: 3 / 5; }
+.card__media img { width: 100%; height: 100%; object-fit: contain; background: var(--sand); transition: opacity 0.5s var(--ease), filter 0.5s var(--ease); }
+.card:hover .card__media img, .card:focus-within .card__media img { opacity: 0.94; }
 .card__body { padding-block: 20px 0; }
 .card__name { font-size: var(--fs-h3); font-weight: 500; }
 .card__desc { color: var(--ink-2); font-size: 0.88rem; margin-block-start: 7px; line-height: 1.8; }
@@ -281,13 +281,14 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------------- الأقسام ---------------- */
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); }
-.cat { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 5; background: var(--sand); }
-.cat img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.cat { position: relative; display: block; overflow: hidden; aspect-ratio: 3 / 5; background: var(--sand); width: 100%; padding: 0; border: 0; font: inherit; color: inherit; text-align: inherit; cursor: pointer; }
+.cat img { width: 100%; height: 100%; object-fit: contain; background: var(--sand); transition: opacity 0.5s var(--ease); }
+.cat__n { font-family: var(--font-body); font-size: 0.72rem; opacity: 0.75; margin-inline-start: 4px; }
 .cat::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(to top, rgba(42, 28, 25, 0.62), rgba(42, 28, 25, 0.04) 58%);
 }
-.cat:hover img, .cat:focus-visible img { transform: scale(1.05); }
+.cat:hover img, .cat:focus-visible img { opacity: 0.93; }
 .cat__label {
   position: absolute; inset-block-end: 0; inset-inline: 0; z-index: 2;
   padding: 22px; color: var(--white);
@@ -321,12 +322,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------------- لوك بوك ---------------- */
 .look-grid {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: var(--s6); align-items: start;
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: var(--s5); align-items: start;
 }
-.look-grid > .look:nth-child(3n + 2) { margin-block-start: 56px; }
 .look { display: block; }
-.look img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--sand); }
+.look img { width: 100%; aspect-ratio: 3 / 5; object-fit: contain; background: var(--sand); }
 .look__cap { margin-block-start: 15px; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 .look__cap b { font-family: var(--font-display); font-weight: 500; font-size: 1rem; }
 .look__cap span { font-size: 0.85rem; color: var(--ink-2); }
@@ -405,7 +405,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .lb[hidden] { display: none; }
 .lb__stage { position: absolute; inset: 0; display: grid; place-items: center; padding: 64px 20px 92px; }
 .lb__img {
-  max-width: min(94vw, 720px); max-height: 100%; width: auto; height: auto;
+  max-width: min(94vw, 720px); max-height: calc(100vh - 156px); max-height: calc(100dvh - 156px); width: auto; height: auto;
   object-fit: contain; box-shadow: 0 40px 90px -50px #000; background: var(--sand);
 }
 .lb__close, .lb__nav {
@@ -468,8 +468,7 @@ body.lb-open { overflow: hidden; }
   .grid-products { grid-template-columns: repeat(2, 1fr); gap: var(--s6) var(--s4); }
   .grid-cats { grid-template-columns: repeat(2, 1fr); }
   .header__call { display: none; }
-  .look-grid { grid-template-columns: 1fr; gap: var(--s6); }
-  .look-grid > .look:nth-child(3n + 2) { margin-block-start: 0; }
+  .look-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s5); }
   .about__grid { grid-template-columns: 1fr; gap: 64px; }
   .about__media { max-width: 440px; }
   .steps { grid-template-columns: 1fr; gap: 30px; }

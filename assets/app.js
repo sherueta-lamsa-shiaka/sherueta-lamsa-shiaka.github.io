@@ -52,18 +52,34 @@
   /* ---------- فلتر الأقسام ---------- */
   var chips = document.querySelectorAll('.chip');
   var cards = document.querySelectorAll('#productGrid .card');
+  var catTiles = document.querySelectorAll('.cat[data-filter]');
+  var grid = document.getElementById('productGrid');
+
+  function applyFilter(want) {
+    Array.prototype.forEach.call(chips, function (c) {
+      var on = c.getAttribute('data-filter') === want;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    Array.prototype.forEach.call(cards, function (card) {
+      var show = want === 'all' || card.getAttribute('data-cat') === want;
+      card.classList.toggle('is-hidden', !show);
+      if (show) card.classList.add('is-in');
+    });
+  }
+
   Array.prototype.forEach.call(chips, function (chip) {
     chip.addEventListener('click', function () {
-      var want = chip.getAttribute('data-filter');
-      Array.prototype.forEach.call(chips, function (c) {
-        var on = c === chip;
-        c.classList.toggle('is-active', on);
-        c.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      Array.prototype.forEach.call(cards, function (card) {
-        var show = want === 'all' || card.getAttribute('data-cat') === want;
-        card.classList.toggle('is-hidden', !show);
-      });
+      applyFilter(chip.getAttribute('data-filter'));
+    });
+  });
+
+  /* الأقسام تفلتر الشبكة، مش بتفتح واتساب */
+  Array.prototype.forEach.call(catTiles, function (tile) {
+    tile.addEventListener('click', function () {
+      applyFilter(tile.getAttribute('data-filter'));
+      var target = document.getElementById('new');
+      if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
     });
   });
 
